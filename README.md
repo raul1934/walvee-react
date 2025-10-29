@@ -1,3 +1,16 @@
-Get started by customizing your environment (defined in the .idx/dev.nix file) with the tools and IDE extensions you'll need for your project!
+# Walvee App
 
-Learn more at https://developers.google.com/idx/guides/customize-idx-env
+This is a Vite+React app.
+
+## Running the app
+
+```bash
+npm install
+npm run dev
+```
+
+## Building the app
+
+```bash
+npm run build
+```

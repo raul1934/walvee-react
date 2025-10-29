@@ -1,53 +1,48 @@
-# To learn more about how to use Nix to configure your environment
-# see: https://developers.google.com/idx/guides/customize-idx-env
 { pkgs, ... }: {
-  # Which nixpkgs channel to use.
-  channel = "stable-24.05"; # or "unstable"
-  # Use https://search.nixos.org/packages to find packages
+  channel = "stable-24.05";
+
+  # Add packages here that your project needs
   packages = [
-    # pkgs.go
-    # pkgs.python311
-    # pkgs.python311Packages.pip
-    # pkgs.nodejs_20
-    # pkgs.nodePackages.nodemon
+    pkgs.nodejs_20 # Use a specific version of Node.js
   ];
-  # Sets environment variables in the workspace
-  env = {};
+
+  # Add environment variables here
+  env = {
+    VITE_FIREBASE_API_KEY = "AIzaSyD0gMmIRyv6XAde3__HuBrDZocrO8MA2ZA";
+    # This authDomain MUST match the preview URL for Firebase Auth to work.
+    VITE_FIREBASE_AUTH_DOMAIN = "walveefb-74609993-8b324.firebaseapp.com";
+    VITE_FIREBASE_PROJECT_ID = "walveefb-74609993-8b324";
+    VITE_FIREBASE_STORAGE_BUCKET = "walveefb-74609993-8b324.firebasestorage.app";
+    VITE_FIREBASE_MESSAGING_SENDER_ID = "534169512649";
+    VITE_FIREBASE_APP_ID = "1:534169512649:web:ba93c097937da70a1a3b18";
+    VITE_GOOGLE_MAPS_API_KEY = "AIzaSyBYLf9H7ZYfGU5fZa2Fr6XfA9ZkBJHTb4";
+  };
+
   idx = {
-    # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
-      # "vscodevim.vim"
-      "google.gemini-cli-vscode-ide-companion"
+      # Adds the ESLint extension for code linting
+      "dbaeumer.vscode-eslint"
     ];
-    # Enable previews
+
+    workspace = {
+      # Runs when your workspace is first created
+      onCreate = {
+        npm-install = "npm install";
+      };
+      # Runs when you start or restart your workspace
+      onStart = {
+        # Starts the development server
+        dev-server = "npm run dev";
+      };
+    };
+
     previews = {
       enable = true;
       previews = {
-        # web = {
-        #   # Example: run "npm run dev" with PORT set to IDX's defined port for previews,
-        #   # and show it in IDX's web preview panel
-        #   command = ["npm" "run" "dev"];
-        #   manager = "web";
-        #   env = {
-        #     # Environment variables to set for your server
-        #     PORT = "$PORT";
-        #   };
-        # };
-      };
-    };
-    # Workspace lifecycle hooks
-    workspace = {
-      # Runs when a workspace is first created
-      onCreate = {
-        # Example: install JS dependencies from NPM
-        # npm-install = "npm install";
-        # Open editors for the following files by default, if they exist:
-        default.openFiles = [ ".idx/dev.nix" "README.md" ];
-      };
-      # Runs when the workspace is (re)started
-      onStart = {
-        # Example: start a background task to watch and re-build backend code
-        # watch-backend = "npm run watch-backend";
+        web = {
+          command = ["npm" "run" "dev" "--" "--port" "$PORT"];
+          manager = "web";
+        };
       };
     };
   };
